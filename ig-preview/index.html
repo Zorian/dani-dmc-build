@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Confidence Rebirth · Instagram launch plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Caveat:wght@500;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FBF8EF; --desk:#EFE6D6; --kraft:#D9C7A7; --line:#CBD7E6; --margin:#E9AFA6;
+  --ink:#24211D; --soft:#6B655C; --hl:#FFE45C; --butter:#F7EBB0; --pen:#2F4A8A;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"DM Sans",system-ui,sans-serif;background:var(--desk);color:var(--ink);line-height:1.5;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--pen);outline-offset:3px}
+
+/* ---------- page layout ---------- */
+.wrap{max-width:1240px;margin:0 auto;padding:40px 24px 80px;display:grid;grid-template-columns:400px 1fr;gap:48px;align-items:start}
+header.top{max-width:1240px;margin:0 auto;padding:36px 24px 0}
+header.top h1{font-family:"Instrument Serif",serif;font-weight:400;font-size:clamp(34px,4.4vw,56px);line-height:1.02;letter-spacing:-.01em}
+header.top h1 .hl{background:linear-gradient(transparent 22%,var(--hl) 22% 90%,transparent 90%);padding:0 .12em}
+header.top p{font-size:16px;color:var(--soft);max-width:60ch;margin-top:10px}
+
+/* ---------- phone / IG profile ---------- */
+.phone{position:sticky;top:24px;background:#fff;border-radius:44px;padding:14px;box-shadow:0 30px 60px -30px rgba(60,40,10,.45),0 0 0 1px rgba(0,0,0,.06)}
+.screen{border-radius:32px;overflow:hidden;background:#fff;height:min(780px,calc(100vh - 48px));overflow-y:auto;scrollbar-width:none}
+.screen::-webkit-scrollbar{display:none}
+.ig-bar{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 6px;font-weight:700;font-size:15px}
+.ig-head{display:flex;gap:18px;align-items:center;padding:8px 16px}
+.avatar{width:78px;height:78px;border-radius:50%;flex:none;background:#151412;display:grid;place-items:center;position:relative;overflow:hidden;box-shadow:0 0 0 2px #fff,0 0 0 4px var(--hl)}
+.avatar::before{content:"";position:absolute;width:86%;height:34%;background:var(--hl);border-radius:40% 55% 45% 60%/60% 40% 60% 45%;transform:rotate(-6deg)}
+.avatar span{position:relative;font-family:"Instrument Serif",serif;font-size:26px;color:#151412;letter-spacing:.04em}
+.stats{display:flex;justify-content:space-between;font-size:13px;text-align:left;padding-right:8px}
+.stats b{display:block;font-size:16px}
+.bio{padding:6px 16px 10px;font-size:13px;line-height:1.4}
+.bio b{font-size:13.5px}
+.bio a{color:#00376B;text-decoration:none;font-weight:500}
+.ig-btns{display:flex;gap:6px;padding:0 16px 12px}
+.ig-btns div{flex:1;background:#EFEFEF;border-radius:8px;text-align:center;font-size:13px;font-weight:600;padding:7px 0}
+.ig-btns .sq{flex:0 0 36px}
+.avatar.blank{background:#E4E4E4;box-shadow:none}
+.avatar.blank::before{display:none}
+.plus{font-weight:300;font-size:22px;line-height:1}
+.bio .link{color:#3B4FD8}
+.highlights{display:flex;gap:14px;padding:4px 16px 14px;overflow-x:auto;scrollbar-width:none}
+.hlt{text-align:center;font-size:11.5px;flex:none}
+.hlt i{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;border:1px solid #ddd;padding:3px;margin-bottom:4px}
+.hlt i span{width:100%;height:100%;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-family:"Caveat",cursive;font-size:17px;font-style:normal;background-image:linear-gradient(transparent 46%,var(--hl) 46% 72%,transparent 72%)}
+.tabs-ig{display:flex;border-top:1px solid #eee}
+.tabs-ig div{flex:1;text-align:center;padding:9px 0;font-size:12px;color:#999}
+.tabs-ig div.on{color:#000;border-top:1px solid #000;margin-top:-1px;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.tile{position:relative;aspect-ratio:3/4;overflow:hidden;border:0;background:none;padding:0;display:block}
+.tile .s{position:absolute;inset:0;width:100%;aspect-ratio:auto;height:100%}
+.tile.active::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--pen)}
+.badge{position:absolute;top:6px;right:6px;z-index:5;width:18px;height:18px;display:grid;place-items:center;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.order{position:absolute;left:6px;bottom:6px;z-index:5;background:var(--ink);color:#fff;font-size:10.5px;font-weight:700;border-radius:20px;padding:1px 7px;opacity:0;transition:opacity .2s}
+.show-order .order{opacity:1}
+.toggle{display:flex;align-items:center;gap:8px;justify-content:center;margin:14px 0 2px;font-size:13px;color:var(--soft)}
+.toggle input{accent-color:var(--ink);width:16px;height:16px}
+
+/* ---------- right side ---------- */
+.side h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:38px;line-height:1.05}
+.side .meta{font-size:14px;color:var(--soft);margin-top:4px}
+.postnav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:22px}
+.postnav button{border:1px solid rgba(36,33,29,.18);background:transparent;border-radius:20px;padding:6px 13px;font-size:13px}
+.postnav button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.viewer{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:32px;margin-top:22px;align-items:start}
+.stage{position:relative}
+.frame{border-radius:6px;overflow:hidden;box-shadow:0 24px 40px -24px rgba(60,40,10,.55);touch-action:pan-y}
+.track{display:flex;transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.track > .s{flex:0 0 100%}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.15);font-size:18px;display:grid;place-items:center}
+.arrow.prev{left:-19px}.arrow.next{right:-19px}
+.arrow:disabled{opacity:0;pointer-events:none}
+.dots{display:flex;gap:5px;justify-content:center;margin-top:14px}
+.dots span{width:6px;height:6px;border-radius:50%;background:rgba(36,33,29,.22);transition:all .2s}
+.dots span.on{background:#0095F6;width:7px;height:7px}
+.slide-note{font-family:"Caveat",cursive;font-size:22px;text-align:center;color:var(--pen);margin-top:6px;min-height:30px}
+.notes h3{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);font-weight:700;margin:0 0 6px}
+.notes section{margin-bottom:22px}
+.notes p,.notes li{font-size:15px}
+.notes ul{padding-left:18px}
+.notes li{margin-bottom:4px}
+.caption{background:#fff;border-radius:10px;padding:14px 16px;font-size:14px;white-space:pre-line;line-height:1.5;box-shadow:0 1px 0 rgba(0,0,0,.05)}
+.caption b{font-weight:700}
+.copy{margin-top:8px;border:0;background:none;font-size:13px;font-weight:600;color:var(--pen);text-decoration:underline;text-underline-offset:3px}
+.plan{margin-top:44px;border-top:1px solid rgba(36,33,29,.15);padding-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.plan h3{font-family:"Instrument Serif",serif;font-weight:400;font-size:28px;margin-bottom:10px}
+.plan ol,.plan ul{padding-left:20px}
+.plan li{font-size:15px;margin-bottom:7px}
+.plan li b{font-weight:700}
+
+/* =================================================
+   SLIDES (sized in cqw so they scale anywhere)
+   ================================================= */
+.s{position:relative;aspect-ratio:4/5;container-type:inline-size;overflow:hidden;color:var(--ink);font-family:"DM Sans",sans-serif;background:var(--paper)}
+.s::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(90deg,transparent 11.6cqw,var(--margin) 11.6cqw 11.9cqw,transparent 11.9cqw),
+    repeating-linear-gradient(transparent 0 calc(6.4cqw - 1px),var(--line) calc(6.4cqw - 1px) 6.4cqw);
+  background-position:0 0,0 14cqw}
+.s.butter{background:var(--butter)}
+.s.butter::before{background-image:radial-gradient(rgba(36,33,29,.09) .45cqw,transparent .5cqw);background-size:5cqw 5cqw;background-position:0 0}
+.s.desk{background:#F3ECDF}
+.s.desk::before{background-image:radial-gradient(ellipse at 30% 20%,#FBF6EC,transparent 60%)}
+.s.kraft{background:var(--kraft)}
+.s.kraft::before{background-image:radial-gradient(ellipse at 70% 10%,#E6D7BC,transparent 65%)}
+.s .pad{position:absolute;inset:14cqw 8cqw 8cqw 16cqw}
+.s.butter .pad,.s.desk .pad,.s.kraft .pad{inset:10cqw 9cqw}
+.serif{font-family:"Instrument Serif",serif;font-weight:400;line-height:1.02;letter-spacing:-.01em}
+.hand{font-family:"Caveat",cursive;font-weight:500;line-height:1.05;color:var(--pen)}
+.hand.ink{color:var(--ink)}
+.s .hl{background:linear-gradient(176deg,transparent 18%,var(--hl) 18% 88%,transparent 88%);padding:0 .14em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.big{font-size:11cqw}.xl{font-size:14cqw}.mid{font-size:7.6cqw}.sm{font-size:4.1cqw;line-height:1.45}
+.h-lg{font-size:8.4cqw}.h-md{font-size:6.6cqw}
+.mt1{margin-top:2.5cqw}.mt2{margin-top:5cqw}.mt3{margin-top:8cqw}
+.tag{position:absolute;bottom:5cqw;right:6cqw;font-family:"Caveat",cursive;font-size:5cqw;color:var(--soft)}
+.swipe{position:absolute;bottom:5cqw;right:7cqw;font-family:"Caveat",cursive;font-size:5.4cqw;color:var(--pen)}
+.scribble{display:block;width:62cqw;height:4cqw;margin-top:1cqw}
+.circled{position:relative;display:inline-block;padding:0 1.6cqw}
+.circled svg{position:absolute;inset:-2.2cqw -1cqw;width:calc(100% + 2cqw);height:calc(100% + 4.4cqw);overflow:visible;pointer-events:none}
+.list{list-style:none}
+.list li{display:flex;gap:2.4cqw;align-items:baseline;font-size:4.5cqw;line-height:1.25;padding:1.15cqw 0}
+.list li .n{font-family:"Caveat",cursive;font-size:7cqw;color:var(--pen);width:5cqw;flex:none}
+.list li b{font-family:"Instrument Serif",serif;font-weight:400;font-size:6.2cqw;display:block;line-height:1.05}
+.list li small{font-family:"Caveat",cursive;font-size:5cqw;color:var(--pen)}
+.tick li::before{content:"";flex:none;width:4.4cqw;height:4.4cqw;border:.45cqw solid var(--ink);border-radius:.6cqw;position:relative;top:.6cqw;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M3 11c2 1 4 4 5 6 2-6 6-11 11-15' fill='none' stroke='%232F4A8A' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") center/140% no-repeat}
+
+/* logo */
+.logo{font-family:"Instrument Serif",serif;text-transform:uppercase;line-height:.92;letter-spacing:.02em;text-align:center;color:var(--ink)}
+.logo .c{display:inline-block;background:linear-gradient(174deg,transparent 14%,var(--hl) 14% 90%,transparent 90%);padding:0 .1em;transform:rotate(-2deg)}
+
+/* notebook cover */
+.book{position:absolute;left:15cqw;top:13cqw;width:64cqw;height:78cqw;background:#D8C3A0;border-radius:1.6cqw 3cqw 3cqw 1.6cqw;
+  box-shadow:2cqw 3cqw 0 -.4cqw rgba(90,60,20,.12),0 4cqw 8cqw -3cqw rgba(90,60,20,.45);transform:rotate(-4deg);
+  background-image:radial-gradient(ellipse at 40% 30%,rgba(255,255,255,.25),transparent 60%)}
+.book::before{content:"";position:absolute;left:3cqw;top:0;bottom:0;width:3cqw;background:repeating-linear-gradient(transparent 0 2.2cqw,#8E8A84 2.2cqw 3.6cqw,transparent 3.6cqw 5cqw);border-radius:2cqw}
+.book .label{position:absolute;left:12cqw;right:7cqw;top:15cqw;background:var(--paper);padding:5cqw 3cqw;border-radius:.6cqw;
+  background-image:repeating-linear-gradient(transparent 0 calc(4.6cqw - 1px),var(--line) calc(4.6cqw - 1px) 4.6cqw);box-shadow:0 .6cqw 1.4cqw rgba(0,0,0,.12);transform:rotate(1deg)}
+.book .logo{font-size:7.4cqw}
+.sticker{position:absolute;display:grid;place-items:center;font-family:"Caveat",cursive;font-weight:700;text-align:center;line-height:.95}
+.heart{right:9cqw;top:56cqw;width:20cqw;height:18cqw;background:#F4B6B6;color:#fff;font-size:5cqw;clip-path:path('M50 90 C 10 60, 0 35, 15 18 C 28 4, 45 10, 50 25 C 55 10, 72 4, 85 18 C 100 35, 90 60, 50 90 Z');transform:rotate(10deg) scale(.2);transform-origin:0 0;width:100px;height:100px;font-size:22px}
+.heartwrap{position:absolute;right:10cqw;top:58cqw;width:20cqw;height:20cqw;transform:rotate(12deg)}
+.heartwrap svg{width:100%;height:100%;filter:drop-shadow(0 .6cqw .6cqw rgba(0,0,0,.18))}
+.note{position:absolute;background:var(--hl);padding:2.6cqw 3cqw;font-family:"Caveat",cursive;font-size:6.2cqw;line-height:1;box-shadow:0 1.4cqw 2cqw -1cqw rgba(0,0,0,.3)}
+.checklist{position:absolute;left:5cqw;bottom:8cqw;width:30cqw;background:#fff;padding:2.6cqw 3cqw;transform:rotate(-8deg);font-family:"Caveat",cursive;font-size:4.2cqw;line-height:1.25;box-shadow:0 1.4cqw 2cqw -1cqw rgba(0,0,0,.3)}
+.checklist b{display:block;font-size:4.8cqw}
+.tape{position:absolute;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.6);height:5.5cqw;width:20cqw;backdrop-filter:blur(1px)}
+.strip{position:absolute;left:8cqw;right:8cqw;bottom:6cqw;text-align:center}
+
+/* photo placeholder */
+.photo{position:absolute;background:#fff;padding:2.6cqw 2.6cqw 9cqw;box-shadow:0 2cqw 4cqw -2cqw rgba(0,0,0,.35)}
+.photo .img{width:100%;height:100%;background:linear-gradient(160deg,#C9B79C,#8F7C66);display:grid;place-items:center;text-align:center;color:#fff;font-family:"Caveat",cursive;font-size:5cqw;padding:4cqw;line-height:1.1}
+.photo .cap{position:absolute;left:0;right:0;bottom:2cqw;text-align:center;font-family:"Caveat",cursive;font-size:5cqw;color:var(--ink)}
+.play{position:absolute;top:4cqw;right:4cqw;width:9cqw;height:9cqw;border-radius:50%;background:rgba(36,33,29,.75);display:grid;place-items:center}
+.play::after{content:"";border-left:3cqw solid #fff;border-top:1.9cqw solid transparent;border-bottom:1.9cqw solid transparent;margin-left:.8cqw}
+.tc{position:absolute;top:5cqw;left:16cqw;font-family:"Caveat",cursive;font-size:5.4cqw;color:var(--soft)}
+.btnmock{display:inline-block;background:var(--ink);color:var(--paper);border-radius:10cqw;padding:2.6cqw 6cqw;font-size:4.4cqw;font-weight:700}
+.ticket{background:#fff;border-radius:2cqw;padding:6cqw;position:relative;box-shadow:0 2cqw 4cqw -2cqw rgba(0,0,0,.3);transform:rotate(-2deg)}
+.ticket::before,.ticket::after{content:"";position:absolute;top:50%;width:6cqw;height:6cqw;border-radius:50%;background:var(--butter);transform:translateY(-50%)}
+.ticket::before{left:-3cqw}.ticket::after{right:-3cqw}
+.ticket .row{display:flex;justify-content:space-between;border-top:.35cqw dashed rgba(36,33,29,.3);padding-top:3cqw;margin-top:4cqw;font-size:4.2cqw}
+.ticket .row b{display:block;font-family:"Instrument Serif",serif;font-weight:400;font-size:7cqw;line-height:1}
+.typegrid{display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw 4cqw;margin-top:6cqw}
+.typegrid div{font-family:"Caveat",cursive;font-size:6cqw;display:flex;gap:2cqw;align-items:center}
+.typegrid div::before{content:"";width:4cqw;height:4cqw;border:.45cqw solid var(--ink);border-radius:.6cqw;flex:none}
+.method-num{position:absolute;top:5cqw;right:7cqw;font-family:"Caveat",cursive;font-size:5.6cqw;color:var(--soft)}
+.collab{position:absolute;top:4cqw;left:5cqw;z-index:3;display:flex;align-items:center;gap:1cqw}
+
+.frame.vid{max-width:340px;margin:0 auto}
+.frame.vid .s{aspect-ratio:9/16}
+.s.reel .photo{padding:2.6cqw}
+.s.reel .photo .img{font-size:6cqw}
+.big-play{top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:18cqw;height:18cqw}
+.big-play::after{border-left-width:6cqw;border-top-width:3.8cqw;border-bottom-width:3.8cqw;margin-left:1.6cqw}
+.s.photo-slide{background:#1a1a1a}
+.s.photo-slide::before{display:none}
+.cover-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vidbg{position:absolute;inset:0;background:linear-gradient(170deg,#CDB99B,#8A7660)}
+.vidlabel{position:absolute;left:0;right:0;top:62%;text-align:center;font-family:"Caveat",cursive;font-size:7cqw;color:#fff;opacity:.9}
+.collabchip{position:absolute;top:4cqw;left:5cqw;z-index:4;display:flex}
+.collabchip span{width:10cqw;height:10cqw;border-radius:50%;display:grid;place-items:center;font-family:"Instrument Serif",serif;font-size:3.6cqw;border:.6cqw solid #fff}
+.av1{background:#E4E4E4}.av2{background:#C9B79C;color:#fff;margin-left:-3cqw}
+.viewer{grid-template-columns:minmax(0,480px);justify-content:center;margin-top:0}
+.wrap{align-items:center;min-height:100vh}
+@media (max-width:1060px){
+  .wrap{grid-template-columns:1fr;gap:40px}
+  .phone{position:relative;top:0;max-width:400px;margin:0 auto}
+  .screen{height:auto;max-height:760px}
+}
+@media (max-width:760px){
+  .viewer{grid-template-columns:1fr}
+  .plan{grid-template-columns:1fr}
+  .arrow.prev{left:6px}.arrow.next{right:6px}
+}
+@media (prefers-reduced-motion:reduce){.track{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <!-- PHONE -->
+  <div>
+    <div class="phone">
+      <div class="screen" id="screen">
+        <div class="ig-bar"><span class="plus">+</span><span>theconfidencerebirth ⌄</span><span>☰</span></div>
+        <div class="ig-head">
+          <div class="avatar blank"></div>
+          <div style="flex:1">
+            <div style="font-weight:600;font-size:15px;margin-bottom:4px">The Confidence Rebirth</div>
+            <div class="stats"><div><b>2</b>posts</div><div><b>630</b>followers</div><div><b>1</b>following</div></div>
+          </div>
+        </div>
+        <div class="bio">
+          The Confidence Rebirth™<br>
+          led by confidence coach: <a href="#">@danidmc</a><br>
+          <a href="#" class="link">🔗 theconfidencerebirth.com</a>
+        </div>
+        <div class="ig-btns"><div>Edit profile</div><div>Share profile</div><div class="sq">👤+</div></div>
+        <div class="highlights">
+          <div class="hlt"><i><span>quiz</span></i>Quiz</div>
+          <div class="hlt"><i><span>5</span></i>Methods</div>
+          <div class="hlt"><i><span>live</span></i>Workshop</div>
+          <div class="hlt"><i><span>hi!</span></i>About Dani</div>
+          <div class="hlt"><i><span>wins</span></i>Results</div>
+        </div>
+        <div class="tabs-ig"><div class="on">▦</div><div>▶</div><div>◎</div></div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="side">
+    <div class="viewer">
+      <div>
+        <div class="stage">
+          <div class="frame" id="frame"><div class="track" id="track"></div></div>
+          <button class="arrow prev" id="prev" aria-label="Previous slide">‹</button>
+          <button class="arrow next" id="next" aria-label="Next slide">›</button>
+        </div>
+        <div class="dots" id="dots"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------- tiny drawing helpers ---------- */
+const circle = (word, rot=-3) => `<span class="circled">${word}<svg viewBox="0 0 100 40" preserveAspectRatio="none" style="transform:rotate(${rot}deg)"><path d="M6 22 C 4 8, 40 2, 70 4 C 96 6, 99 22, 88 32 C 72 42, 22 40, 8 30 C 2 25, 10 14, 26 9" fill="none" stroke="#2F4A8A" stroke-width="1.6" stroke-linecap="round" vector-effect="non-scaling-stroke" style="stroke-width:2.2px"/></svg></span>`;
+const scrib = `<svg class="scribble" viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 8 C 40 2, 80 11, 120 5 S 180 4, 198 7" fill="none" stroke="#2F4A8A" stroke-width="2.4" stroke-linecap="round"/></svg>`;
+const logo = (size) => `<div class="logo" style="font-size:${size}cqw">The<br><span class="c">Confidence</span><br>Rebirth</div>`;
+const photo = (label, cap, pos) => `<div class="photo" style="${pos}"><div class="img">${label}</div><div class="cap">${cap}</div></div>`;
+
+/* ---------- reusable method post ---------- */
+function methodPost(n, name, forWho, ticks){
+  return {
+    id:'m'+n, nav:name.replace('The ','').replace(' Method',''), title:name, format:'Carousel · 3 slides', pinned:false,
+    why:`Speaks to one type of woman so she sees herself in it. Every method post ends at the quiz, so nobody has to choose a method cold.`,
+    tips:['Same layout for all 5 methods so the grid looks like a set','Swap slide 1 for a photo of Dani once you have more shots'],
+    slides:[
+      {cls:'', note:'Cover', html:`<div class="method-num">method ${n} of 5</div><div class="pad"><div class="hand mid">for the woman who…</div><div class="serif big mt1">${forWho}</div><div class="serif h-lg mt3"><span class="hl">${name}</span></div></div><div class="swipe">swipe</div>`},
+      {cls:'', note:'Mirror moment', html:`<div class="pad"><div class="serif h-lg">This is for you if…</div><ul class="list tick mt2">${ticks.map(t=>`<li>${t}</li>`).join('')}</ul><div class="hand mid mt3">sound familiar?</div></div>`},
+      {cls:'butter', note:'CTA', html:`<div class="pad" style="display:flex;flex-direction:column;justify-content:center;text-align:center"><div class="serif h-lg">Taught through Dani's 5 pillars, live in group coaching or 1:1.</div><div class="hand mid mt2">not sure this is you?</div><div class="mt2"><span class="btnmock">Take the free quiz</span></div><div class="sm mt2">link in bio · coaching starts 5 January</div></div>`}
+    ],
+    cap:`<b>${name}</b>\n\nFor the woman who ${forWho.toLowerCase().replace('.','')}.\n\nSwipe to see if this is you, then take the free confidence quiz to find your method. Link in bio.\n\nCoaching starts 5 January.`
+  };
+}
+
+/* ---------- all posts, in grid order (top left first) ---------- */
+const posts = [
+  {
+    id:'ann', nav:'Announcement', title:'The official announcement', format:'Carousel · 9 slides · pinned · collab with @danidmc', pinned:true, order:1,
+    why:'Says what this is, who it\'s for and what to do next. Ends at the quiz, with the free workshop as a bonus slide.',
+    tips:['Post as a collab with @danidmc','Slide 1 is your journal photo; the notebook drawn here is a stand-in','Cut slide 4 if the carousel feels heavy, and give the pillars their own post later'],
+    slides:[
+      {cls:'photo-slide', note:'Cover: the journal', html:`<img class="cover-img" src="journal.png" alt="The Confidence Rebirth journal">`},
+      {cls:'', note:'The line', html:`<div class="pad" style="display:flex;flex-direction:column;justify-content:center"><div class="serif big">You don't need to become someone new.</div><div class="hand big mt2">You need to come back to you.</div>${scrib}</div><div class="swipe">swipe</div>`},
+      {cls:'', note:'What it is', html:`<div class="pad"><div class="hand mid">introducing</div>${logo(11)}<div class="sm mt2" style="font-size:4.6cqw">Confidence coaching for women, with Dani, your confidence coach.</div><div class="sm mt1" style="font-size:4.6cqw">Your body, your work, your relationships, your boundaries, and coming back after a hard season.</div></div>`},
+      {cls:'', note:'Her 5 pillars (her USP)', html:`<div class="pad"><div class="serif h-lg">Dani's 5 pillars</div><div class="hand mid" style="font-size:5.4cqw">her method. you won't find it anywhere else.</div><ul class="list mt1">
+        <li><span class="n">1</span><div><b>Reawaken</b><small>remember who you were</small></div></li>
+        <li><span class="n">2</span><div><b>Repair</b><small>heal what knocked you</small></div></li>
+        <li><span class="n">3</span><div><b>Rewire</b><small>rewrite the story in your head</small></div></li>
+        <li><span class="n">4</span><div><b>Refocus</b><small>choose you, on purpose</small></div></li>
+        <li><span class="n">5</span><div><b>Rebuild</b><small>live it, every day</small></div></li></ul></div>`},
+      {cls:'', note:'The 5 methods', html:`<div class="pad"><div class="serif h-lg">5 methods.<br>Which one are you?</div><ul class="list mt1">
+        <li><div><b>Head to Toe</b><small>at home in your body</small></div></li>
+        <li><div><b>Beyond the Mirror</b><small>stop doubting yourself</small></div></li>
+        <li><div><b>Go Getter</b><small>speak up at work</small></div></li>
+        <li><div><b>Boundary Boss</b><small>say no without the guilt</small></div></li>
+        <li><div><b>${circle('Comeback')}</b><small>after a breakup, loss or hard season</small></div></li></ul></div>`},
+      {cls:'butter', note:'How it works', html:`<div class="pad"><div class="serif h-lg">How it works</div><ul class="list mt2">
+        <li><span class="n">1</span><div><b>Pick your method</b><small>or take the quiz to find it</small></div></li>
+        <li><span class="n">2</span><div><b>Choose how</b><small>group coaching (20 women) or 1:1 with Dani</small></div></li>
+        <li><span class="n">3</span><div><b>Start 5 January</b><small>your new year starts with you</small></div></li></ul></div>`},
+      {cls:'', note:'Not for everyone', html:`<div class="pad" style="display:flex;flex-direction:column;justify-content:center"><div class="serif big">This isn't for everyone.</div><div class="hand big mt2">It's for the woman who's <span class="hl" style="color:var(--ink)">ready.</span></div></div>`},
+      {cls:'butter', note:'CTA: the quiz', html:`<div class="pad" style="display:flex;flex-direction:column;justify-content:center;text-align:center"><div class="hand mid">not sure where you fit?</div><div class="serif big mt1">Take the free confidence quiz</div><div class="sm mt1">2 minutes. Find your Confidence Type and the method made for you.</div><div class="mt2"><span class="btnmock">Comment QUIZ</span></div><div class="hand mt1" style="font-size:5.4cqw">or tap the link in bio</div></div>`},
+      {cls:'butter', note:'Bonus: free workshop', html:`<div class="pad" style="display:flex;flex-direction:column;justify-content:center"><div class="ticket"><div class="hand mid">you're invited</div><div class="serif h-lg mt1">Free live confidence workshop with Dani</div><div class="row"><div>date<b>Sat 5 Dec</b></div><div>time<b>3pm GMT</b></div><div>price<b>Free</b></div></div></div><div class="hand mid mt3" style="text-align:center">save your seat: link in bio</div></div>`}
+    ],
+    cap:`<b>It's official. The Confidence Rebirth is here.</b>\n\nYou don't need to become someone new. You need to come back to you.\n\nConfidence coaching for women, with me, built on my 5 pillars. Pick the method made for you, then go through it in group coaching or 1:1.\n\nNot sure where you fit? Comment QUIZ and I'll send you the free confidence quiz.\n\nCoaching starts 5 January. This isn't for everyone. It's for the woman who's ready.`
+  },
+  {
+    id:'reel', pinned:true, order:2, video:true,
+    slides:[
+      {cls:'kraft reel', html:`<div class="vidbg"></div><div class="collabchip"><span class="av1"></span><span class="av2">D</span></div><div class="play big-play"></div><div class="vidlabel">Dani to camera, introducing herself</div>`}
+    ]
+  }
+];
+/* ---------- render grid + nav ---------- */
+const grid=document.getElementById('grid');
+const pinSvg=`<svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><path d="M16 3l5 5-3 1-4 4 1 5-2 2-4-4-5 5-1-1 5-5-4-4 2-2 5 1 4-4z"/></svg>`;
+const multiSvg=`<svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><rect x="7" y="3" width="14" height="14" rx="2"/><path d="M5 7v12a2 2 0 002 2h12" stroke="#fff" stroke-width="2" fill="none"/></svg>`;
+const reelSvg=`<svg viewBox="0 0 24 24" width="16" height="16" fill="#fff"><path d="M8 5l12 7-12 7z"/></svg>`;
+posts.forEach((p,i)=>{
+  const t=document.createElement('button');
+  t.className='tile'; t.dataset.i=i; t.setAttribute('aria-label','Open '+p.title);
+  const c=p.slides[0];
+  t.innerHTML=`<div class="s ${c.cls}">${c.html}</div><span class="badge">${p.pinned?pinSvg:(p.id==='reel'?reelSvg:multiSvg)}</span>`;
+  t.onclick=()=>open(i);
+  grid.appendChild(t);
+});
+
+
+/* ---------- viewer ---------- */
+const track=document.getElementById('track'), dots=document.getElementById('dots');
+let cur=0, idx=0;
+function open(i){
+  cur=i; idx=0; const p=posts[i];
+  document.querySelectorAll('.tile').forEach((t,k)=>t.classList.toggle('active',k===i));
+  document.getElementById('frame').classList.toggle('vid',!!p.video);
+  dots.style.visibility=p.slides.length>1?'visible':'hidden';
+  track.innerHTML=p.slides.map(s=>`<div class="s ${s.cls}">${s.html}</div>`).join('');
+  dots.innerHTML=p.slides.map(()=>'<span></span>').join('');
+  go(0);
+}
+function go(n){
+  const p=posts[cur]; idx=Math.max(0,Math.min(p.slides.length-1,n));
+  track.style.transform=`translateX(${-idx*100}%)`;
+  [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===idx));
+  document.getElementById('prev').disabled=idx===0;
+  document.getElementById('next').disabled=idx===p.slides.length-1;
+}
+document.getElementById('prev').onclick=()=>go(idx-1);
+document.getElementById('next').onclick=()=>go(idx+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1);});
+let sx=null; const fr=document.getElementById('frame');
+fr.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+fr.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>40)go(idx+(dx<0?1:-1));sx=null;});
+open(0);
+</script>
+</body>
+</html>
