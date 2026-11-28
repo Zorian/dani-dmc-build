@@ -128,6 +128,9 @@ header.top p{font-size:16px;color:var(--soft);max-width:60ch;margin-top:10px}
 .list li .n{font-family:"Caveat",cursive;font-size:7cqw;color:var(--pen);width:5cqw;flex:none}
 .list li b{font-family:"Instrument Serif",serif;font-weight:400;font-size:6.2cqw;display:block;line-height:1.05}
 .list li small{font-family:"Caveat",cursive;font-size:5cqw;color:var(--pen)}
+.tiers{margin-top:1.4cqw;display:grid;gap:1.2cqw}
+.tiers div{font-family:"Caveat",cursive;font-size:4.8cqw;color:var(--pen);line-height:1.15}
+.tiers .hl{font-family:"DM Sans",sans-serif;font-weight:700;font-size:3.4cqw;color:var(--ink);margin-right:1cqw;display:inline-block;min-width:12cqw;text-align:center;background:#fff;border-radius:3cqw;padding:.3cqw 1.6cqw}
 .tight li{padding:.7cqw 0}
 .tight li b{font-size:5.4cqw}
 .tight li small{font-size:4.3cqw;display:block;line-height:1.1}
@@ -299,7 +302,7 @@ const posts = [
         <li><div><b>Comeback</b><small>For when a breakup, loss or hard season knocked you down</small></div></li></ul></div>`},
       {cls:'butter', note:'How it works', html:`<div class="pad"><div class="serif h-lg">How it works</div><ul class="list mt2">
         <li><span class="n">1</span><div><b>Pick your method</b><small>or take the quiz to find it</small></div></li>
-        <li><span class="n">2</span><div><b>Choose how</b><small>group coaching (20 women) or 1:1 with Dani</small></div></li>
+        <li><span class="n">2</span><div><b>Choose how you join</b><div class="tiers"><div><span class="hl">Free</span> Dani's monthly live workshop</div><div><span class="hl">Group</span> coaching with 20 women</div><div><span class="hl">1:1</span> just you and Dani</div></div></div></li>
         <li><span class="n">3</span><div><b>Start 5 January</b><small>your new year starts with you</small></div></li></ul></div>`},
       {cls:'', note:'Not for everyone', html:`<div class="pad" style="display:flex;flex-direction:column;justify-content:center"><div class="serif big">This isn't for everyone.</div><div class="hand big mt2">It's for the woman who's <span class="hl" style="color:var(--ink)">ready.</span></div></div>`},
       {cls:'butter', note:'CTA: the quiz', html:`<div class="pad" style="display:flex;flex-direction:column;justify-content:center;text-align:center"><div class="hand mid">not sure where you fit?</div><div class="serif big mt1">Take the free confidence quiz</div><div class="sm mt1">2 minutes. Find your Confidence Type and the method made for you.</div><div class="mt2"><span class="btnmock">Comment QUIZ</span></div><div class="hand mt1" style="font-size:5.4cqw">or tap the link in bio</div></div>`},
